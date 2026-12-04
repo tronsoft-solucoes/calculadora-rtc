@@ -1,9 +1,9 @@
 # Sobe as tres calculadoras RTC a partir dos forks na org tronsoft-solucoes.
 # Na pasta calculadora-rtc: docker compose up --build -d
 #
-# regime regular   http://localhost:8080/api/swagger-ui.html   metricas :9101/health
-# simples nacional http://localhost:8082/api/swagger-ui.html   metricas :9103/health
-# DANFSe           http://localhost:8081/health/live           POST /api/danfse
+# regime regular   http://localhost:8124/api/swagger-ui.html   metricas :9101/health
+# simples nacional http://localhost:8125/api/swagger-ui.html   metricas :9103/health
+# DANFSe           http://localhost:8123/health/live           POST /api/danfse
 
 name: calculadora-rtc
 
@@ -14,7 +14,7 @@ services:
     build:
       context: https://github.com/tronsoft-solucoes/calculadora-rtc-regime-regular.git#main
     ports:
-      - "8080:8080"
+      - "8124:8080"
       - "9101:9101"
     restart: unless-stopped
 
@@ -26,7 +26,7 @@ services:
       additional_contexts:
         regime_db: service:regime-regular
     ports:
-      - "8082:8082"
+      - "8125:8082"
       - "9103:9103"
     restart: unless-stopped
 
@@ -36,5 +36,5 @@ services:
     build:
       context: https://github.com/tronsoft-solucoes/calculadora-rtc-gerador-danfse.git#main
     ports:
-      - "8081:8080"
+      - "8123:8080"
     restart: unless-stopped
