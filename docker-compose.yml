@@ -10,6 +10,7 @@ name: calculadora-rtc
 services:
   regime-regular:
     image: calculadora-rtc-regime-regular:local
+    pull_policy: always
     container_name: calculadora-rtc-regime-regular
     build:
       context: https://github.com/tronsoft-solucoes/calculadora-rtc-regime-regular.git#main
@@ -20,6 +21,7 @@ services:
 
   simples-nacional:
     image: calculadora-rtc-simples-nacional:local
+    pull_policy: always
     container_name: calculadora-rtc-simples-nacional
     build:
       context: https://github.com/tronsoft-solucoes/calculadora-rtc-simples-nacional.git#main
@@ -32,6 +34,7 @@ services:
 
   gerador-danfse:
     image: calculadora-rtc-gerador-danfse:local
+    pull_policy: always
     container_name: calculadora-rtc-gerador-danfse
     build:
       context: https://github.com/tronsoft-solucoes/calculadora-rtc-gerador-danfse.git#main
